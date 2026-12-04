@@ -9,6 +9,23 @@ Bir hukuk bürosu için hazırlanmış tanıtım sitesi ve büro yönetim paneli
 
 > Büro adı, kişiler ve tüm veriler örnek amaçlıdır.
 
+<p align="center">
+  <a href="https://maeran0.github.io/lexa-hukuk/"><img src="docs/img/site-desk.png" alt="Lexa Hukuk Bürosu web sitesi" width="100%"></a>
+</p>
+
+## Ekran görüntüleri
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/img/panel-desk.png" alt="Panel genel bakış"><br><sub><b>Panel genel bakış:</b> duruşmalar, kritik süreler, günün işleri</sub></td>
+    <td width="50%"><img src="docs/img/panel-dava.png" alt="Davalar"><br><sub><b>Davalar:</b> esas no, mahkeme, durum ve sonraki duruşma</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/img/hukuk-sitesi-mob.png" alt="Site mobil" width="240"><br><sub><b>Site, mobil görünüm</b></sub></td>
+    <td width="50%" align="center"><img src="docs/img/hukuk-paneli-mob.png" alt="Panel mobil" width="240"><br><sub><b>Panel, mobil görünüm</b></sub></td>
+  </tr>
+</table>
+
 ## Site (`index.html`)
 
 Çalışma alanları, büro hakkında, ekip, çalışma süreci, sık sorulan sorular ve iletişim bölümlerinden oluşan tek sayfalık tanıtım sitesi.
