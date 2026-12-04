@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexa Hukuk Bürosu</title>
+<meta name="description" content="Lexa Hukuk Bürosu: ticaret, iş, aile, ceza, idare ve gayrimenkul hukuku alanlarında avukatlık ve danışmanlık.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal and calm: a law office introducing itself, informative not promotional (TBB reklam yasağı)
+   IDEA the same warm, out-of-focus office as the panel, seen through frosted glass panes
+   PICTURE the blurred office scene filling the screen, the firm's glass "door plate" floating on it
+   COLOUR walnut and window light, smoked glass, white for the one primary action, green for "open now"
+   TYPE Inter Tight 600 for titles + Inter
+   LAYOUT laptop: glass nav, hero plate with office card beside it, then bands of glass cards; phone: one column, menu folds */
+:root{color-scheme:dark;--ink:#f6f2ec;--mute:rgba(246,242,236,.68);--line:rgba(255,255,255,.15);--soft:rgba(255,255,255,.07);--card:rgba(255,255,255,.08);--glass:rgba(34,29,25,.46);--ok:#86e3a8;--bad:#ff8a78}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#1e1814;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scene{position:fixed;inset:-90px;z-index:-2;filter:blur(30px) saturate(1.15);background:linear-gradient(180deg,#4d3c2f 0%,#2b221c 62%,#17120f 100%)}
+.scene i{position:absolute;display:block}
+.s-win{right:8%;top:5%;width:32%;height:60%;border-radius:6px;background:linear-gradient(160deg,#f6eedd,#d3c09d 62%,#8f7a5a);box-shadow:0 0 160px 60px rgba(246,226,190,.28)}
+.s-mul{right:8%;top:5%;width:32%;height:60%;background:linear-gradient(90deg,transparent 48%,#4a3a2c 48% 52%,transparent 52%),linear-gradient(180deg,transparent 47%,#4a3a2c 47% 51%,transparent 51%)}
+.s-shelf{left:0;top:3%;width:40%;height:64%;background:linear-gradient(180deg,transparent 0 31%,#24180f 31% 35%,transparent 35% 64%,#24180f 64% 68%,transparent 68%),repeating-linear-gradient(90deg,#6d2a20 0 24px,#2f3f32 24px 42px,#9a7644 42px 60px,#1f2c40 60px 84px,#4d1d17 84px 100px,#7b6a4c 100px 112px)}
+.s-desk{left:-5%;right:-5%;bottom:0;height:30%;background:linear-gradient(180deg,#8a5d38,#3b2616)}
+.s-lamp{left:44%;top:24%;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#ffd596 0,rgba(255,200,130,.35) 35%,transparent 68%)}
+.s-plant{right:44%;bottom:22%;width:150px;height:280px;border-radius:50% 50% 12px 12px;background:#344d2f}
+.veil{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,.1),rgba(0,0,0,.45))}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(34px) saturate(1.4);backdrop-filter:blur(34px) saturate(1.4);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -30px rgba(0,0,0,.6)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{position:sticky;top:0;z-index:20;padding-top:16px}
+.nav{display:flex;align-items:center;gap:12px;border-radius:999px;padding:8px 8px 8px 18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px 'Inter Tight',sans-serif;white-space:nowrap}
+.brand span{width:38px;height:38px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.links{display:flex;gap:2px;margin:0 auto;list-style:none;padding:0}
+.links a{display:block;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-size:15px;font-weight:500;white-space:nowrap}
+.links a:hover{color:var(--ink);background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn.pri{background:var(--ink);color:#1d1713;border-color:transparent}
+.btn.pri:hover{background:#fff}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);place-items:center;margin-left:auto}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;padding:clamp(40px,8vh,96px) 0 24px;min-height:min(88svh,820px);align-items:end}
+.plate{border-radius:36px;padding:clamp(26px,4vw,52px);animation:in .7s ease both}
+.plate .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);padding:6px 14px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+h1{font:600 clamp(40px,6vw,76px)/1.02 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;margin:20px 0 16px;text-wrap:balance}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:56ch;margin:0 0 28px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.areas-mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.areas-mini a{font-size:14px;padding:6px 14px;border-radius:999px;background:var(--soft);text-decoration:none;color:var(--mute)}
+.areas-mini a:hover{color:var(--ink)}
+.office{border-radius:30px;padding:24px;display:grid;gap:18px;animation:in .7s .12s ease both}
+.open{display:flex;align-items:center;gap:10px;font-weight:500}
+.open i{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 5px rgba(134,227,168,.18)}
+.open.cl i{background:var(--bad);box-shadow:0 0 0 5px rgba(255,138,120,.18)}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:8px 0;border-top:1px solid var(--soft)}.hours tr:first-child td{border-top:0}
+.hours td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.hours tr.now td{color:var(--ink);font-weight:600}
+.row{display:flex;gap:12px;align-items:flex-start;font-size:15px}.row svg{margin-top:2px;color:var(--mute)}.row small{display:block;color:var(--mute);font-size:14px}
+@keyframes in{from{transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.plate,.office{animation:none}}
+section.band{padding:clamp(48px,7vw,96px) 0 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+h2{font:600 clamp(30px,3.6vw,44px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sh p{color:var(--mute);margin:0;max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border-radius:28px;padding:24px}
+.area .ico{width:48px;height:48px;border-radius:16px;background:var(--card);display:grid;place-items:center;margin-bottom:18px}
+h3{font:600 21px/1.2 'Inter Tight',sans-serif;margin:0 0 8px}
+.area p{color:var(--mute);margin:0 0 14px;font-size:15px}
+.area ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--soft);display:grid;gap:6px;font-size:15px}
+.area li{display:flex;gap:10px}.area li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mute);margin-top:10px;flex:none}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+.about .card p{margin:0 0 14px;color:var(--mute)}.about .card p:first-of-type{color:var(--ink);font-size:19px;line-height:1.5}
+.prin{display:grid;gap:10px}
+.prin div{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.prin b{display:block;font-weight:600}.prin span{color:var(--mute);font-size:15px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pp{display:grid;gap:4px}
+.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:600 22px 'Inter Tight';color:#1d1713;margin-bottom:14px}
+.pp span{color:var(--mute);font-size:15px}.pp small{color:var(--mute);font-size:14px;margin-top:8px;padding-top:10px;border-top:1px solid var(--soft)}
+.route{border-radius:32px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.st{position:relative;padding:0 18px 0 0}
+.st .dot{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#1d1713;display:grid;place-items:center;font:600 20px 'Inter Tight';position:relative;z-index:1}
+.st:not(:last-child)::after{content:"";position:absolute;top:26px;left:52px;right:0;height:2px;background:linear-gradient(90deg,var(--ink),rgba(246,242,236,.2))}
+.st h3{margin:18px 0 6px;font-size:19px}.st p{margin:0;color:var(--mute);font-size:15px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+details{border-radius:22px;padding:0 22px}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px/1 Inter;color:var(--mute);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--mute);font-size:15px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
+.info{display:grid;gap:20px;align-content:start}
+form .fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.w2{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:14px}
+.f{display:block;width:100%;margin-top:6px;min-height:48px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px}
+textarea.f{padding:12px 14px;min-height:120px;resize:vertical}
+select.f option{background:#2a221d}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.chk input{width:22px;height:22px;margin:1px 0 0;accent-color:#f6f2ec;flex:none}
+.msg{min-height:24px;font-size:14px;margin:4px 0 12px}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+footer{margin-top:clamp(48px,7vw,96px);padding:28px 0 36px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.fr{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fr nav{display:flex;gap:18px;flex-wrap:wrap}.fr a{text-decoration:none}.fr a:hover{color:var(--ink)}
+.legal{margin:18px 0 0;max-width:90ch}
+@media(max-width:1060px){.links a{padding:9px 10px;font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero,.about,.contact,.faq{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.menu{display:grid}.links{display:none;position:absolute;left:max(4vw,16px);right:max(4vw,16px);top:76px;flex-direction:column;padding:10px;border-radius:26px;background:rgba(34,29,25,.92);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border:1px solid var(--line)}.links.on{display:flex}.links a{padding:14px 16px;font-size:16px}.nav .btn{display:none}.route{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 0}.st:nth-child(2)::after{display:none}}
+@media(max-width:600px){.grid,.team,form .fg{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);gap:0}.st{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px;padding-bottom:26px}.st h3{margin:12px 0 4px}.st>div:not(.dot){grid-column:2}.st:not(:last-child)::after{display:block;top:52px;bottom:0;left:25px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--ink),rgba(246,242,236,.2))}.st:last-child{padding-bottom:0}.cta .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><i class="s-shelf"></i><i class="s-win"></i><i class="s-mul"></i><i class="s-lamp"></i><i class="s-plant"></i><i class="s-desk"></i></div>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="wrap">
+  <nav class="nav glass" aria-label="Ana menü">
+    <a class="brand" href="#ust"><span><svg class="i" data-i="scale"></svg></span>Lexa Hukuk</a>
+    <ul class="links" id="links">
+      <li><a href="#alanlar">Çalışma alanları</a></li>
+      <li><a href="#buro">Büro</a></li>
+      <li><a href="#ekip">Ekip</a></li>
+      <li><a href="#surec">Süreç</a></li>
+      <li><a href="#sss">Sık sorulanlar</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+    <a class="btn pri" href="#iletisim">Görüşme talebi</a>
+    <button class="menu" id="menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="links"><svg class="i" data-i="menu"></svg></button>
+  </nav>
+</header>
+
+<main class="wrap" id="ust">
+  <div class="hero">
+    <div class="plate glass">
+      <span class="tag"><svg class="i" data-i="pin" style="width:16px;height:16px"></svg>Kadıköy, İstanbul</span>
+      <h1>Lexa Hukuk Bürosu</h1>
+      <p class="lead">Ticaret, iş, aile, ceza, idare ve gayrimenkul hukuku alanlarında bireylere ve şirketlere avukatlık ve hukuki danışmanlık hizmeti veriyoruz. Dosyanızın her aşamasını size anlaşılır biçimde aktarırız.</p>
+      <div class="cta">
+        <a class="btn pri" href="#iletisim"><svg class="i" data-i="cal"></svg>Ön görüşme talep et</a>
+        <a class="btn" href="#alanlar">Çalışma alanları</a>
+      </div>
+      <div class="areas-mini" id="mini"></div>
+    </div>
+    <aside class="office glass" aria-label="Büro bilgileri">
+      <div class="open" id="open"><i></i><span>Açık</span></div>
+      <table class="hours" id="hours"></table>
+      <div class="row"><svg class="i" data-i="pin"></svg><div>Caferağa Mah. Moda Cad. No: 00 Kat 3<small>Kadıköy / İstanbul</small></div></div>
+      <div class="row"><svg class="i" data-i="phone"></svg><div><a href="tel:+902165550000">0216 555 00 00</a><small>Hafta içi 09:00–18:30</small></div></div>
+      <div class="row"><svg class="i" data-i="mail"></svg><div><a href="mailto:bilgi@lexahukuk.example">bilgi@lexahukuk.example</a><small>Belge ve evrak iletimi için</small></div></div>
+    </aside>
+  </div>
+
+  <section class="band" id="alanlar">
+    <div class="sh"><h2>Çalışma alanları</h2><p>Her dosya, alanında çalışan bir avukatın sorumluluğunda yürütülür; gerektiğinde ekip birlikte çalışır.</p></div>
+    <div class="grid" id="areas"></div>
+  </section>
+
+  <section class="band" id="buro">
+    <div class="sh"><h2>Büro hakkında</h2></div>
+    <div class="about">
+      <div class="card glass">
+        <p>Lexa Hukuk Bürosu, dava takibi ile önleyici hukuki danışmanlığı bir arada yürüten bir avukatlık ortaklığıdır.</p>
+        <p>Müvekkillerimizle ilk görüşmede durumun hukuki çerçevesini, olası yolları ve süreleri açıkça konuşuruz. Dava açılmadan çözülebilecek uyuşmazlıklarda arabuluculuk ve sulh yollarını öncelikli olarak değerlendiririz.</p>
+        <p>Dosyalar UYAP üzerinden günlük olarak izlenir; duruşma, tebligat ve süre bilgileri müvekkile düzenli olarak iletilir.</p>
+      </div>
+      <div class="prin">
+        <div><svg class="i" data-i="shield"></svg><p style="margin:0"><b>Sır saklama</b><span>Paylaştığınız her bilgi avukatlık meslek sırrı kapsamında korunur.</span></p></div>
+        <div><svg class="i" data-i="clock"></svg><p style="margin:0"><b>Süre takibi</b><span>Hak düşürücü ve usuli süreler takvime işlenir, son güne bırakılmaz.</span></p></div>
+        <div><svg class="i" data-i="chat"></svg><p style="margin:0"><b>Düzenli bilgilendirme</b><span>Her duruşma ve önemli gelişmeden sonra yazılı özet gönderilir.</span></p></div>
+        <div><svg class="i" data-i="doc"></svg><p style="margin:0"><b>Açık ücret sözleşmesi</b><span>Ücret ve masraflar, işe başlamadan yazılı sözleşmeyle belirlenir.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="ekip">
+    <div class="sh"><h2>Ekip</h2><p>İstanbul Barosu'na kayıtlı avukatlar.</p></div>
+    <div class="team" id="team"></div>
+  </section>
+
+  <section class="band" id="surec">
+    <div class="sh"><h2>Nasıl çalışırız</h2><p>İlk görüşmeden dosyanın sonuçlanmasına kadar dört adım.</p></div>
+    <div class="route glass" id="route"></div>
+  </section>
+
+  <section class="band" id="sss">
+    <div class="sh"><h2>Sık sorulanlar</h2></div>
+    <div class="faq" id="faq"></div>
+  </section>
+
+  <section class="band" id="iletisim">
+    <div class="sh"><h2>İletişim</h2><p>Görüşme talebinizi bırakın, mesai saatleri içinde sizi arayalım.</p></div>
+    <div class="contact">
+      <div class="card glass info">
+        <div class="row"><svg class="i" data-i="pin"></svg><div>Caferağa Mah. Moda Cad. No: 00 Kat 3<small>Kadıköy / İstanbul · Kadıköy iskelesine 8 dakika yürüme</small></div></div>
+        <div class="row"><svg class="i" data-i="phone"></svg><div><a href="tel:+902165550000">0216 555 00 00</a><small>Hafta içi 09:00–18:30, cumartesi randevuyla</small></div></div>
+        <div class="row"><svg class="i" data-i="mail"></svg><div><a href="mailto:bilgi@lexahukuk.example">bilgi@lexahukuk.example</a><small>Yanıt süresi: en geç 1 iş günü</small></div></div>
+        <div class="row"><svg class="i" data-i="doc"></svg><div>KEP adresi<small>lexahukuk@hs00.kep.tr</small></div></div>
+      </div>
+      <form class="card glass" id="cf" novalidate>
+        <div class="fg">
+          <label>Ad soyad<input class="f" id="c-ad" autocomplete="name"></label>
+          <label>Telefon<input class="f" id="c-tel" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+          <label>E-posta<input class="f" id="c-mail" type="email" autocomplete="email"></label>
+          <label>Konu<select class="f" id="c-konu"></select></label>
+          <label class="w2">Kısaca durumunuz<textarea class="f" id="c-msg" placeholder="Karşı taraf adı ve dosya numarası gibi bilgileri ilk görüşmede alırız."></textarea></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="c-kvkk"><span>Kişisel verilerimin görüşme talebim için işlenmesine ilişkin <a href="#kvkk">aydınlatma metnini</a> okudum.</span></label>
+        <p class="msg" id="c-msg-out" role="status"></p>
+        <button class="btn pri" type="submit"><svg class="i" data-i="send"></svg>Talebi gönder</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="fr">
+    <span>© <span id="yr"></span> Lexa Hukuk Bürosu · İstanbul Barosu</span>
+    <nav><a href="#kvkk" id="kvkk">KVKK aydınlatma metni</a><a href="#kvkk">Çerez politikası</a><a href="#iletisim">İletişim</a></nav>
+  </div>
+  <p class="legal">Bu internet sitesindeki bilgiler, Avukatlık Kanunu ve Türkiye Barolar Birliği Meslek Kuralları ile Reklam Yasağı Yönetmeliği çerçevesinde yalnızca bilgilendirme amacı taşır; hukuki görüş veya reklam niteliğinde değildir. Örnek içerikle hazırlanmış demo sitedir.</p>
+</footer>
+
+<script>
+{
+const P={scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>',
+mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+case:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+hard:'<path d="M2 18h20M4 18v-3a8 8 0 0 1 16 0v3M10 7V4h4v3"/>',
+heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
+gavel:'<path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/>',
+build:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/>',
+shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+
+const areas=[
+{id:'ticaret',i:'case',n:'Ticaret ve şirketler hukuku',p:'Şirket kuruluşundan ticari uyuşmazlıklara kadar işletmelerin günlük hukuki ihtiyaçları.',l:['Sözleşme hazırlama ve inceleme','Alacak takibi ve icra','Ortaklık uyuşmazlıkları','Zorunlu ticari arabuluculuk']},
+{id:'is',i:'hard',n:'İş hukuku',p:'İşçi ve işveren tarafında, iş ilişkisinin kurulmasından sona ermesine kadar.',l:['İşe iade davaları','Kıdem ve ihbar tazminatı','İş kazası tazminatı','İşveren danışmanlığı']},
+{id:'aile',i:'heart',n:'Aile hukuku',p:'Hassas süreçlerde gizliliğe ve çocuğun üstün yararına öncelik vererek.',l:['Anlaşmalı ve çekişmeli boşanma','Velayet ve nafaka','Mal rejiminin tasfiyesi','Koruma kararları']},
+{id:'ceza',i:'gavel',n:'Ceza hukuku',p:'Soruşturma aşamasından kanun yollarına kadar şüpheli, sanık ve mağdur vekilliği.',l:['İfade ve sorgu aşaması','Ağır ceza ve asliye ceza davaları','Bilişim suçları','İstinaf ve temyiz']},
+{id:'idare',i:'build',n:'İdare hukuku',p:'Kamu kurumlarının işlem ve eylemlerine karşı idari ve yargısal başvurular.',l:['İptal ve tam yargı davaları','İmar ve ruhsat uyuşmazlıkları','Kamu ihale süreçleri','Disiplin cezalarına itiraz']},
+{id:'gayrimenkul',i:'home',n:'Gayrimenkul hukuku',p:'Taşınmaz alım-satımı, kira ilişkileri ve tapu uyuşmazlıkları.',l:['Kira tespit ve tahliye','Tapu iptal ve tescil','Kat mülkiyeti uyuşmazlıkları','Kentsel dönüşüm süreçleri']}];
+const team=[
+{n:'Av. Selin Kaya',r:'Kurucu ortak',a:'Ticaret ve şirketler hukuku',c:'linear-gradient(140deg,#d4b089,#7c5a3b)'},
+{n:'Av. Murat Erdem',r:'Ortak avukat',a:'Ceza ve idare hukuku',c:'linear-gradient(140deg,#b7c6b0,#5d7254)'},
+{n:'Av. Zeynep Aydın',r:'Avukat',a:'Aile ve gayrimenkul hukuku',c:'linear-gradient(140deg,#e2b9a6,#8d5a48)'},
+{n:'Av. Can Öztürk',r:'Avukat',a:'İş hukuku',c:'linear-gradient(140deg,#b9c3d6,#56637d)'}];
+const steps=[
+{h:'Ön görüşme',p:'Durumunuzu dinler, hukuki çerçeveyi ve olası yolları anlatırız.'},
+{h:'Belge incelemesi',p:'Sözleşme, yazışma ve tebligatları inceleyip süreleri tespit ederiz.'},
+{h:'Vekalet ve yol haritası',p:'Ücret sözleşmesi imzalanır, noterden vekaletname alınır, adımlar planlanır.'},
+{h:'Takip ve bilgilendirme',p:'Dosya UYAP üzerinden izlenir, her gelişme size yazılı olarak iletilir.'}];
+const faq=[
+{q:'Dava açmadan önce arabuluculuğa gitmek zorunlu mu?',a:'Bazı uyuşmazlıklarda evet. İşçi-işveren alacak ve işe iade talepleri, ticari davalardaki para alacakları ile kira, ortaklığın giderilmesi ve kat mülkiyeti uyuşmazlıklarında dava açmadan önce arabulucuya başvurmak dava şartıdır.'},
+{q:'Vekaletnameyi nasıl veririm?',a:'Herhangi bir notere kimliğinizle giderek avukatınız adına dava vekaletnamesi düzenletebilirsiniz. Yurt dışındaysanız vekaletnameyi Türk konsolosluklarında da çıkarabilirsiniz.'},
+{q:'Avukatlık ücreti nasıl belirlenir?',a:'Ücret, işin niteliğine göre yazılı bir ücret sözleşmesiyle belirlenir ve Türkiye Barolar Birliği Avukatlık Asgari Ücret Tarifesi’nin altında olamaz. Yargılama masrafları ücretten ayrıdır.'},
+{q:'Dava ne kadar sürer?',a:'Süre; mahkemenin iş yüküne, bilirkişi incelemesine ve kanun yollarına göre değişir. İlk görüşmede dosyanıza özgü gerçekçi bir takvim paylaşırız; kesin süre taahhüdü verilemez.'},
+{q:'Görüşmeler gizli mi?',a:'Evet. Avukata anlattığınız bilgiler, vekalet ilişkisi kurulmasa bile meslek sırrı kapsamındadır ve sizin onayınız olmadan paylaşılamaz.'},
+{q:'Online görüşme yapabilir miyiz?',a:'Evet. Ön görüşmeler görüntülü arama ile yapılabilir; belgelerinizi e-posta veya KEP üzerinden iletebilirsiniz.'}];
+
+document.getElementById('mini').innerHTML=areas.map(a=>`<a href="#alanlar">${a.n.replace(' ve şirketler','')}</a>`).join('');
+document.getElementById('areas').innerHTML=areas.map(a=>`<article class="card glass area" id="${a.id}"><div class="ico">${ic(a.i)}</div><h3>${a.n}</h3><p>${a.p}</p><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('team').innerHTML=team.map(t=>`<div class="card glass pp"><div class="av" style="background:${t.c}">${t.n.replace('Av. ','').split(' ').map(w=>w[0]).join('')}</div><h3 style="margin:0">${t.n}</h3><span>${t.r}</span><small>${t.a}</small></div>`).join('');
+document.getElementById('route').innerHTML=steps.map((s,i)=>`<div class="st"><div class="dot">${i+1}</div><div><h3>${s.h}</h3><p>${s.p}</p></div></div>`).join('');
+document.getElementById('faq').innerHTML=[0,1].map(c=>`<div style="display:grid;gap:12px">${faq.filter((_,i)=>i%2===c).map(f=>`<details class="glass"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>`).join('');
+document.getElementById('c-konu').innerHTML=areas.map(a=>`<option>${a.n}</option>`).join('')+'<option>Diğer</option>';
+document.querySelectorAll('[data-i]').forEach(e=>{e.setAttribute('viewBox','0 0 24 24');e.innerHTML=P[e.dataset.i]});
+
+// çalışma saatleri ve "şu an açık" durumu
+const H=[['Pazartesi','09:00','18:30'],['Salı','09:00','18:30'],['Çarşamba','09:00','18:30'],['Perşembe','09:00','18:30'],['Cuma','09:00','18:30'],['Cumartesi','10:00','14:00'],['Pazar',null,null]];
+const now=new Date(),di=(now.getDay()+6)%7,mins=now.getHours()*60+now.getMinutes(),m=s=>{const[a,b]=s.split(':');return a*60+ +b};
+document.getElementById('hours').innerHTML=H.map((h,i)=>`<tr class="${i===di?'now':''}"><td>${h[0]}${i===5?' (randevuyla)':''}</td><td>${h[1]?h[1]+'–'+h[2]:'Kapalı'}</td></tr>`).join('');
+const t=H[di],isOpen=t[1]&&mins>=m(t[1])&&mins<m(t[2]),op=document.getElementById('open');
+op.classList.toggle('cl',!isOpen);
+op.querySelector('span').textContent=isOpen?`Şu an açık · ${t[2]}'e kadar`:'Şu an kapalı · iletişim formundan yazabilirsiniz';
+document.getElementById('yr').textContent=now.getFullYear();
+
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>{const on=links.classList.toggle('on');menu.setAttribute('aria-expanded',on);menu.setAttribute('aria-label',on?'Menüyü kapat':'Menüyü aç')});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('on');menu.setAttribute('aria-expanded','false')}});
+
+const $=id=>document.getElementById(id),out=$('c-msg-out');
+$('cf').addEventListener('submit',e=>{
+ e.preventDefault();
+ const ad=$('c-ad').value.trim(),tel=$('c-tel').value.replace(/\D/g,''),mail=$('c-mail').value.trim();
+ let err='';
+ if(!ad)err='Ad soyad gerekli.';
+ else if(tel.length<10&&!/^\S+@\S+\.\S+$/.test(mail))err='Size ulaşabilmemiz için telefon veya geçerli bir e-posta yazın.';
+ else if(!$('c-kvkk').checked)err='Devam etmek için aydınlatma metnini onaylayın.';
+ out.className='msg '+(err?'bad':'ok');
+ out.textContent=err||`Teşekkürler ${ad}. Demo sürüm: form henüz bir e-posta adresine bağlı değil, yayına alınırken bağlanacak.`;
+});
+}
+</script>
+</body>
+</html>
